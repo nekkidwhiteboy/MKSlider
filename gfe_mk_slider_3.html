@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>GreenForce Investment Terms Slider</title>
+  <style>
+    :root {
+      --aquifer-blue: #216583;
+      --eco-green: #6AAB6F;
+      --clean-sky: #A2D5F2;
+      --fresh-mint: #DAF2E8;
+      --modern-gray: #6E7F80;
+      --rich-charcoal: #333333;
+      --white: #FFFFFF;
+    }
+
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      margin: 0;
+      padding: 40px;
+      background-color: var(--white);
+      color: var(--rich-charcoal);
+    }
+
+    .container {
+      max-width: 700px;
+      margin: auto;
+      padding: 30px;
+      background-color: var(--fresh-mint);
+      border-radius: 12px;
+      box-shadow: 0 0 20px rgba(0, 0, 0, 0.05);
+    }
+
+    h2 {
+      color: var(--aquifer-blue);
+      margin-bottom: 20px;
+    }
+
+    .slider-container {
+      margin: 30px 0;
+    }
+
+    .label {
+      font-weight: bold;
+      margin-bottom: 10px;
+      display: block;
+      color: var(--eco-green);
+    }
+
+    .output, .formulas {
+      margin-top: 20px;
+      background: var(--white);
+      padding: 20px;
+      border-radius: 10px;
+      border: 1px solid var(--clean-sky);
+    }
+
+    input[type=range] {
+      width: 100%;
+      accent-color: var(--aquifer-blue);
+    }
+
+    .output p {
+      margin: 10px 0;
+    }
+
+    .formulas h3 {
+      color: var(--aquifer-blue);
+      margin-top: 0;
+    }
+
+    .formulas p {
+      margin: 0 0 10px;
+    }
+
+    .formulas code {
+      background: var(--clean-sky);
+      color: var(--rich-charcoal);
+      padding: 4px 8px;
+      border-radius: 5px;
+      display: inline-block;
+      font-size: 0.9em;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h2>GreenForce Energy & Merrick Kemper Investment Terms</h2>
+    <div class="slider-container">
+      <label for="loanRange" class="label">Loan Amount: <span id="loanAmount">$1,000,000</span></label>
+      <input type="range" id="loanRange" min="1000000" max="4000000" step="100000" value="1000000">
+    </div>
+    <div class="output">
+      <p><strong>Repayment Term:</strong> <span id="term">18 months</span></p>
+      <p><strong>Equity Stake (During Loan):</strong> <span id="stakeDuring">3%</span></p>
+      <p><strong>Equity Stake (Post-Repayment):</strong> <span id="stakeAfter">0%</span></p>
+    </div>
+
+    <div class="formulas">
+      <h3>Formulas Used</h3>
+      <p><code>fraction = (loanAmount - 1,000,000) / (4,000,000 - 1,000,000)</code></p>
+      <p><code>Repayment Term = 18 + (36 - 18) * fraction</code></p>
+      <p><code>Equity During Loan = 3 + (10 - 3) * fraction</code></p>
+      <p><code>Equity After Repayment = 0 + (4 - 0) * fraction</code></p>
+    </div>
+  </div>
+
+  <script>
+    const loanRange = document.getElementById('loanRange');
+    const loanAmountText = document.getElementById('loanAmount');
+    const termText = document.getElementById('term');
+    const stakeDuringText = document.getElementById('stakeDuring');
+    const stakeAfterText = document.getElementById('stakeAfter');
+
+    function updateValues(value) {
+      const min = 1000000;
+      const max = 4000000;
+      const fraction = (value - min) / (max - min);
+
+      const months = Math.round(18 + (36 - 18) * fraction);
+      const stakeDuring = (3 + (10 - 3) * fraction).toFixed(1);
+      const stakeAfter = (0 + (4 - 0) * fraction).toFixed(1);
+
+      loanAmountText.textContent = `$${value.toLocaleString()}`;
+      termText.textContent = `${months} months`;
+      stakeDuringText.textContent = `${stakeDuring}%`;
+      stakeAfterText.textContent = `${stakeAfter}%`;
+    }
+
+    loanRange.addEventListener('input', (e) => updateValues(parseInt(e.target.value)));
+    updateValues(parseInt(loanRange.value));
+  </script>
+</body>
+</html>
